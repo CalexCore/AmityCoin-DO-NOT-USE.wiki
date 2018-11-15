@@ -501,7 +501,7 @@ miner:
 
 </details><br>
 
-We will now have to wait some time for the blockchain to sync. You can monitor its progress by executing `docker ps amity_daemon`. Once it's finished, the miner will start with all cores available, and we can monitor our hashrate using `docker ps amity_miner`.
+We will now have to wait some time for the blockchain to sync. You can monitor its progress by executing `docker logs amity_daemon`. Once it's finished, the miner will start with all cores available, and we can monitor our hashrate using `docker logs amity_miner`.
 
 <details>
     <summary><i>Show example log of a running miner</i></summary>
