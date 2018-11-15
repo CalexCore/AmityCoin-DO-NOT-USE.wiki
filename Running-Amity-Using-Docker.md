@@ -468,7 +468,7 @@ We configured the machines as a service. Whenever you start/restart your compute
 
 Unfortunately, while our daemon is syncing the blockchain, the miner cannot receive any job. We can inspect his progress using:
 ```bash
-docker ps amity_miner
+docker logs amity_miner
 ```
 <details>
     <summary><i>Show expected output</i></summary>
@@ -489,14 +489,14 @@ Fatal: Coreisbusy
 <details>
     <summary><i>I am donating?</i></summary>
 
-Yes 2% donation to our developer fund wallet is the default configuration. The last two of every 100 blocks mined are sent to the donation wallet address. You can change this amount by appending `--donate-level n` to the miner entrypoint in `docker-compose.yml`. If you change the service, make sure to restart it (`docker-compose up -d`).
+Yes 2% donation to our developer fund wallet is the default configuration. The last two of every 100 blocks mined are sent to the donation wallet address. You can change this amount by appending `--donate-level 0` to the miner entrypoint in `docker-compose.yml`. If you change the service, make sure to restart it (`docker-compose up -d`).
 
 ```yaml
 version: '3.3'
 ...
 miner:
     ...
-    entrypoint: ... --donate-level n
+    entrypoint: ... --donate-level 0
 ```
 
 </details><br>
