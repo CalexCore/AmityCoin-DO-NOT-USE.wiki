@@ -110,7 +110,7 @@ sudo usermod -aG docker $USER
 
 Once docker is installed we can work with it using a terminal. On Linux and MacOS you can search for the application `terminal` and run it. On Windows right click the windows icon in your taskbar and select `Windows PowerShell`.
 
-Now lets verify docker is up and running by executing the folowing commands in the terminal.
+Now lets verify docker is up and running by executing the following commands in the terminal.
 
 ```bash
 docker -v
@@ -159,7 +159,7 @@ For more examples and ideas, visit:
 <details>
     <summary><i>Known problems on linux</i></summary>
 
-Note on Linux you may get a permission error similiar to 
+Note on Linux you may get a permission error similar to 
 ```bash
     docker: Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post http://%2Fvar%2Frun%2Fdocker.sock/v1.26/containers/create: dial unix /var/run/docker.sock: connect: permission denied.
 See 'docker run --help'.
@@ -208,7 +208,7 @@ Finally we need to replace the default wallet address with our own. Therefore op
 * _MacOS_: `open ./docker-compose.yml`
 * _Windows_: `Start-Process .\docker-compose.yml`
 
-Exchange the two occurences of the current wallet address `amit...` with your own.
+Exchange the two occurrences of the current wallet address `amit...` with your own.
 <details>
     <summary><i>Show expected file content</i></summary>
 
@@ -283,7 +283,7 @@ Fortunately we have docker and ca do this quite simple. We just start a new inst
 Now type `create` and follow the instructions. You can name your wallet however you like but for now we assume it is called `amity`.
 
 <details>
-    <summary><i>Show examplary wallet creation</i></summary>
+    <summary><i>Show example wallet creation</i></summary>
 
 ```bash
 ═══════════════════════════════════PRESENTING═══════════════════════════════════
@@ -352,7 +352,7 @@ Bye.
 
 </details><br>
 
-Make sure to copy or print the outputted `Private spend key`, `Private view key` and `Mnemonic seed`. If you ever loose your created wallet file and do not have acces to those keys your account and all `AMIT` on it will be lost. Thus make a seriously backup, please. Additionally the wallet creation will output a `payment adress`. This is your public address you will need to use to configure `docker-compose.yml`.
+Make sure to copy or print the outputted `Private spend key`, `Private view key` and `Mnemonic seed`. If you ever loose your created wallet file and do not have access to those keys your account, and all `AMIT` in it will be lost. Thus,seriously: backup, please. Additionally the wallet creation will output a `payment address`. This is your public address you will need to use to configure `docker-compose.yml`.
 
 </details><br>
 
@@ -391,7 +391,7 @@ CONTAINER ID        IMAGE                 COMMAND                  CREATED      
 
 </details><br>
 
-We can see two machines are currently running, one named `amity_miner` and the other `amity_daemon`. The `daemon` is responsible for interactions with other users in the blockchain while the `miner` request new tasks from the `deamon` and pushes newly found blocks. Lets have a look what they are doing, starting with the daemon.
+We can see two machines are currently running, one named `amity_miner` and the other `amity_daemon`. The `daemon` is responsible for interactions with other users in the blockchain while the `miner` request new tasks from the `daemon` and pushes newly found blocks. Lets have a look what they are doing, starting with the daemon.
 ```bash
 docker logs amity_daemon
 ```
@@ -450,23 +450,23 @@ docker logs amity_daemon
 
 </details><br>
 
-The daemon started synchronizing with the blockchain. Once it has finsihed it will be part of the Amity community.
+The daemon started synchronizing with the blockchain. Once it has finished, it will be part of the Amity community!
 
 <details>
-    <summary><i>I started my own daemon?, is this secure?</i></summary>
+    <summary><i>I started my own daemon. Is this secure?</i></summary>
 
-Yes this is absolutly secure. Docker created sanboxes for and even if the miner or daemon would have been hacked they cannot escape their cage. Further docker-compose creates an isolated network and only the miner has acces to it.
+Yes this is absolutely secure. Docker creates 'sandboxes', so even if the miner or daemon would have been hacked they cannot escape their cage. Furthermore; docker-compose creates an isolated network and only the miner has access to it.
 
 </details>
 
 <details>
-    <summary><i>What happens if I shutdown my computer or restart it?, or even worse the daemon/miner crashes.</i></summary>
+    <summary><i>What happens if I shutdown my computer or restart it, or the daemon/miner crashes?</i></summary>
 
-We configured the machines as a service. Whenever you start/restart your computer they will start as well. Further the blockhain is locally cached on your computer and you will not need to download it every time. In addition docker will track the status of your services and if they crash for any reason they will be restarted immediately.
+We configured the machines as a service. Whenever you start/restart your computer they will start as well. Furthermore, the blockchain is locally cached on your computer and you will not need to download it every time. In addition, docker will track the status of your services and if they crash for any reason they will be restarted immediately.
 
 </details><br>
 
-Unfortunately, while our deamon is syncing the blockhain the miner cannot recieve any job. We can inspect his progress using a similiar command.
+Unfortunately, while our daemon is syncing the blockchain, the miner cannot receive any job. We can inspect his progress using:
 ```bash
 docker ps amity_miner
 ```
@@ -489,22 +489,22 @@ Fatal: Coreisbusy
 <details>
     <summary><i>I am donating?</i></summary>
 
-Yes 2% dontation to our developer fund wallet is the default configuration. You can change this anytime by appending `--donate-level 0` to the miner entrypoint in `docker-compose.yml`. Once you changed the service make sure to restart it (`docker-compose up -d`).
+Yes 2% donation to our developer fund wallet is the default configuration. The last two of every 100 blocks mined are sent to the donation wallet address. You can change this amount by appending `--donate-level n` to the miner entrypoint in `docker-compose.yml`. If you change the service, make sure to restart it (`docker-compose up -d`).
 
 ```yaml
 version: '3.3'
 ...
 miner:
     ...
-    entrypoint: ... --donate-level 0
+    entrypoint: ... --donate-level n
 ```
 
 </details><br>
 
-We will now have to wait some time till the blockchain synced. Note you can always monitor its progress by executing `docker ps amity_daemon`. Once its finished the miner will start with all cores available and we can monitor our hashrate using `docker ps amity_miner`.
+We will now have to wait some time for the blockchain to sync. You can monitor its progress by executing `docker ps amity_daemon`. Once it's finished, the miner will start with all cores available, and we can monitor our hashrate using `docker ps amity_miner`.
 
 <details>
-    <summary><i>Show exemplary logs of a started miner</i></summary>
+    <summary><i>Show example log of a running miner</i></summary>
 
 ```bash
 > docker logs amity_miner
@@ -529,7 +529,7 @@ For all commands managing our services `docker-compose` will search for a `docke
 
 * _downloading updates_:
 
-    Our _continious integration_ system automatically tests new releases and updates the containers. Therefore it is meaningful to update the services from time to time and getting the latest improvements.
+    Our _continuous integration_ system automatically tests new releases and updates the containers. Therefore it is meaningful to update the services from time to time and getting the latest improvements.
 
     ```bash
     docker-compose down
@@ -537,10 +537,10 @@ For all commands managing our services `docker-compose` will search for a `docke
     docker-compose up -d
     ```
 
-    Note if you confingured a fixed version number for your services you will need to pick your desired version from [hub.docker](https://hub.docker.com/r/calexcore/amitycoin/tags/) and update `docker-compose.yml`.
+    Note if you configured a fixed version number for your services you will need to pick your desired version from [hub.docker](https://hub.docker.com/r/calexcore/amitycoin/tags/) and update `docker-compose.yml`.
 
 * _stop mining_: `docker-compose stop`
-* _start minging_: `docker-compose up -d`
+* _start mining_: `docker-compose up -d`
 * _delete the service_: `docker-compose down`
 
 
