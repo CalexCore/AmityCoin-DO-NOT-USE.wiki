@@ -20,7 +20,7 @@ You can then go to your desktop right click and select paste
 
 ![Image](https://www.pubnodes.com/assets/img/menuex.png "menuex")
 
-**- Step 4:** Once in the properties menu go to the field labled target.  There you should enter at the end of the string rthe following: `--address amitkjhgKHGhkghfdg7t7UIGugKJGHi7ugKGdsf4rgfe45 --threads 8`.  These values should be changed to your systems capability and your address.  Once finished click ok.
+**- Step 4:** Once in the properties menu go to the field labled target.  There you should enter at the end of the string the following: `--address amitkjhgKHGhkghfdg7t7UIGugKJGHi7ugKGdsf4rgfe45 --threads 8`.  These values should be changed to your systems capability and your address.  Once finished click ok.
 
 ![Image](https://www.pubnodes.com/assets/img/target.png "target")
 
