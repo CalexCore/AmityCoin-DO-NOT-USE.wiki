@@ -2,7 +2,7 @@
 
 #### Step by step instructions
 
-**- Step 1:** First things first, we need to download the binary files. These can be found at https://githiub.con/CalexCore/AmityCoin/releases Go there now.
+**- Step 1:** First things first, we need to download the binary files. These can be found at https://gitiub.con/CalexCore/AmityCoin/releases Go there now.
 
 **- Step 2:** Click the windows zip package to download it.
 
@@ -16,9 +16,9 @@ Once this is selected the following window should appear
 
 ![Image](https://www.pubnodes.com/assets/img/window.png "window")
 
-Leaving this as is will extract the contents to the location listed.  Change this if you desire but if you followed the directions of moving the file before extraction this is not nessecary.
+Leaving this as is will extract the contents to the location listed.  Change this if you desire but if you followed the directions of moving the file before extraction this is not necessary.
 
-**- Step 4:** Now all you have to do is bouble click AmityCoind.exe.
+**- Step 4:** Now all you have to do is double click AmityCoind.exe.
 
 ![Image](https://www.pubnodes.com/assets/img/ade.png "ade")
 
@@ -26,6 +26,6 @@ The daemon should open up and start to sync! Once done it should look something 
 
 ![Image](https://www.pubnodes.com/assets/img/sync.png "sync")
 
-Thats it! Your AmityCoin Daemon is up and running!  If you really want to help the network out please open your router/firewalls port 21018 to allow incoming Peer to Peer connections.
+That's it! Your AmityCoin Daemon is up and running!  If you really want to help the network out please open your router/firewalls port 21018 to allow incoming Peer to Peer connections.
 
 Check out the Mining Wiki to start finding some blocks!
